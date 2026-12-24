@@ -3,207 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Баланс сорта Hademar — СППК «НЭФ»</title>
+<title>Сравнение трёх систем выращивания — СППК «НЭФ»</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
-    background: transparent;
-    color: #0F172A;
-    padding: 8px;
+    background: #F4F7F6;
+    color: #1F2A26;
+    padding: 16px;
   }
-  .card {
-    max-width: 820px;
+  .wrap {
+    max-width: 900px;
     margin: 0 auto;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    padding: 22px 24px;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-  }
-  .top-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
-  }
-  .top-title { font-size: 15.5px; font-weight: 700; color: #0F172A; }
-  .top-sub { font-size: 12.5px; color: #64748B; display: block; margin-top: 2px; }
-  .badge {
-    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0;
-  }
-  .badge.warn { background: #FFEDD5; color: #9A3412; border-color: #FED7AA; }
-  .badge.bad { background: #FEE2E2; color: #991B1B; border-color: #FECACA; }
-
-  .plant-stage {
-    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
-    border: 1px solid #E2E8F0;
+    background: #fff;
+    border: 1.5px solid #DCE5E1;
     border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
+    padding: 22px;
+    box-shadow: 0 6px 24px rgba(27,77,62,0.08);
   }
-  svg { width: 100%; height: auto; display: block; }
-
-  .status-banner {
-    padding: 12px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
-    margin-bottom: 14px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534;
+  h1 {
+    font-size: 18px;
+    color: #1B4D3E;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .sub {
+    font-size: 13px;
+    color: #5B6B64;
+    margin-bottom: 16px;
     line-height: 1.45;
   }
-  .status-banner.warn { background: #FFF7ED; border-color: #FED7AA; color: #9A3412; }
-  .status-banner.bad { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
-
-  .sl-box {
-    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
-    padding: 14px 18px; margin-bottom: 16px;
+  .schemes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
   }
-  .sl-head {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13.5px; color: #334155; margin-bottom: 10px;
+  .scheme-card {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1.5px solid #DCE5E1;
+    background: #F8FAF9;
+    cursor: pointer;
+    transition: all .2s;
   }
-  .sl-head strong { color: #2563EB; font-size: 16px; font-weight: 800; }
-  input[type="range"] { width: 100%; accent-color: #2563EB; cursor: pointer; height: 6px; }
-
-  .drain-title {
-    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.04em; color: #64748B; margin-bottom: 8px;
+  .scheme-card.active {
+    border-color: #1B4D3E;
+    background: #F1F7F4;
+    box-shadow: 0 0 0 2px rgba(27,77,62,0.12);
   }
-  .drain-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
+  .scheme-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #1B4D3E;
+    margin-bottom: 6px;
   }
-  .d-item {
-    background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: 10px;
-    padding: 10px 12px; text-align: center;
+  .scheme-card.active .scheme-title { color: #1B4D3E; }
+  .scheme-card:nth-child(1) .scheme-title { color: #4A6B5D; }
+  .scheme-card:nth-child(2) .scheme-title { color: #1B6B9E; }
+  .scheme-card:nth-child(3) .scheme-title { color: #C25E1E; }
+  svg { width: 100%; height: auto; display: block; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .d-item.warn { background: #FEF2F2; border-color: #FECACA; }
-  .d-lbl { font-size: 11px; color: #64748B; margin-bottom: 3px; font-weight: 500; }
-  .d-val { font-size: 13.5px; font-weight: 800; color: #0369A1; }
-  .d-item.warn .d-val { color: #DC2626; }
+  .metric {
+    background: #F8FAF9;
+    border-left: 3px solid #1B4D3E;
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  .metric b {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: #6B7C74;
+    margin-bottom: 3px;
+  }
+  .metric strong { font-size: 14px; color: #1B4D3E; }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #F4F7F6;
+    border: 1px solid #DCE5E1;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1B4D3E;
+    margin-bottom: 6px;
+  }
+  .ctrl label span { color: #D96B27; }
+  input[type="range"] { width: 100%; accent-color: #1B4D3E; cursor: pointer; }
+  @media (max-width: 720px) {
+    .schemes, .metrics { grid-template-columns: 1fr; }
+    .controls { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
+  <h1>Сравнение трёх систем выращивания ягодных культур</h1>
+  <div class="sub">Наглядно показывает переход от минимальных вложений в открытом грунте к полному контролю и высокой производительности труда на столах в блочных туннелях.</div>
 
-<div class="card">
-  <div class="top-bar">
-    <div>
-      <span class="top-title">Сорт Hademar (Flevo Berry): симулятор вегетативно-генеративного баланса</span>
-      <span class="top-sub">Правило селекционера: минимум 1 полноценный тройчатый лист на 2 развивающихся плода</span>
+  <div class="schemes">
+    <div class="scheme-card" data-system="0">
+      <div class="scheme-title">1. Открытый грунт</div>
+      <svg viewBox="0 0 220 150">
+        <rect x="0" y="0" width="220" height="150" fill="#EAF2EE"/>
+        <rect x="0" y="105" width="220" height="45" fill="#6B4F3A"/>
+        <path d="M0 105 Q55 85 110 105 T220 105" fill="none" stroke="#3E6B53" stroke-width="4"/>
+        <g stroke="#2E7D32" stroke-width="4" stroke-linecap="round">
+          <line x1="55" y1="100" x2="55" y2="70"/>
+          <line x1="110" y1="100" x2="110" y2="65"/>
+          <line x1="165" y1="100" x2="165" y2="72"/>
+        </g>
+        <circle cx="55" cy="66" r="7" fill="#D94B3B"/>
+        <circle cx="110" cy="61" r="8" fill="#D94B3B"/>
+        <circle cx="165" cy="68" r="7" fill="#D94B3B"/>
+        <g stroke="#7BA7C9" stroke-width="2" stroke-dasharray="5 4">
+          <line x1="50" y1="15" x2="50" y2="58"/>
+          <line x1="110" y1="10" x2="110" y2="53"/>
+          <line x1="170" y1="15" x2="170" y2="58"/>
+        </g>
+        <text x="110" y="135" text-anchor="middle" font-size="9" fill="#FFF">Гряды без укрытия</text>
+      </svg>
     </div>
-    <span class="badge" id="topBadge">Баланс 1 : 2,0 (Оптимум)</span>
-  </div>
 
-  <div class="plant-stage">
-    <svg viewBox="0 0 760 156" id="plantSvg"></svg>
-  </div>
-
-  <div class="status-banner" id="statusBanner"></div>
-
-  <div class="sl-box">
-    <div class="sl-head">
-      <span>Листовой аппарат: <b>5 полноценных тройчатых листьев</b> · Завязей на цветоносах:</span>
-      <strong id="fruitCount">10 плодов</strong>
+    <div class="scheme-card" data-system="1">
+      <div class="scheme-title">2. Плёночный туннель</div>
+      <svg viewBox="0 0 220 150">
+        <rect x="0" y="0" width="220" height="150" fill="#E9F4F8"/>
+        <rect x="0" y="110" width="220" height="40" fill="#6B4F3A"/>
+        <path d="M25 110 A85 85 0 0 1 195 110" fill="#D6ECF5" stroke="#1B6B9E" stroke-width="3"/>
+        <line x1="45" y1="110" x2="45" y2="80" stroke="#2E7D32" stroke-width="4"/>
+        <line x1="110" y1="110" x2="110" y2="70" stroke="#2E7D32" stroke-width="4"/>
+        <line x1="175" y1="110" x2="175" y2="80" stroke="#2E7D32" stroke-width="4"/>
+        <circle cx="45" cy="76" r="6" fill="#D94B3B"/>
+        <circle cx="110" cy="66" r="7" fill="#D94B3B"/>
+        <circle cx="175" cy="76" r="6" fill="#D94B3B"/>
+        <g stroke="#7BA7C9" stroke-width="2" stroke-dasharray="5 4">
+          <line x1="40" y1="20" x2="40" y2="68"/>
+          <line x1="110" y1="15" x2="110" y2="58"/>
+          <line x1="180" y1="20" x2="180" y2="68"/>
+        </g>
+        <text x="110" y="140" text-anchor="middle" font-size="9" fill="#FFF">Укрытие на грунтовой гряде</text>
+      </svg>
     </div>
-    <input type="range" id="fruitSlider" min="4" max="20" step="1" value="10">
+
+    <div class="scheme-card" data-system="2">
+      <div class="scheme-title">3. Блочный на столах</div>
+      <svg viewBox="0 0 220 150">
+        <rect x="0" y="0" width="220" height="150" fill="#FBF0E6"/>
+        <rect x="0" y="120" width="220" height="30" fill="#E8D9CB"/>
+        <rect x="30" y="88" width="160" height="8" fill="#8A6A4F"/>
+        <rect x="50" y="76" width="45" height="16" rx="3" fill="#C25E1E"/>
+        <rect x="125" y="76" width="45" height="16" rx="3" fill="#C25E1E"/>
+        <rect x="55" y="58" width="35" height="18" rx="3" fill="#FFF" stroke="#C25E1E" stroke-width="1.5"/>
+        <rect x="130" y="58" width="35" height="18" rx="3" fill="#FFF" stroke="#C25E1E" stroke-width="1.5"/>
+        <circle cx="72" cy="50" r="7" fill="#D94B3B"/>
+        <circle cx="147" cy="50" r="7" fill="#D94B3B"/>
+        <g stroke="#7BA7C9" stroke-width="2" stroke-dasharray="5 4">
+          <line x1="70" y1="12" x2="70" y2="42"/>
+          <line x1="150" y1="12" x2="150" y2="42"/>
+        </g>
+        <text x="110" y="140" text-anchor="middle" font-size="9" fill="#6B4F3A">Лотки на стойках</text>
+      </svg>
+    </div>
   </div>
 
-  <div class="drain-title">Контрольные параметры дренажной воды Hademar (не поливного раствора!)</div>
-  <div class="drain-grid">
-    <div class="d-item"><div class="d-lbl">Целевой EC дренажа</div><div class="d-val">1,4 – 2,5 мСм/см</div></div>
-    <div class="d-item warn"><div class="d-lbl">Критический порог EC</div><div class="d-val">&gt; 3,0 (риск засоления)</div></div>
-    <div class="d-item"><div class="d-lbl">Калий / Кальций (ммоль/л)</div><div class="d-val">K 3,60 · Ca 3,60 (1:1)</div></div>
-    <div class="d-item"><div class="d-lbl">Азот / Магний / Фосфор</div><div class="d-val">NO₃ 10,0 · Mg 1,2 · P 0,8</div></div>
+  <div class="metrics">
+    <div class="metric"><b>Вложения</b><strong id="mCapex">18,0–28,0 млн ₽/га</strong></div>
+    <div class="metric"><b>Урожайность</b><strong id="mYield">40–55 т/га</strong></div>
+    <div class="metric"><b>Скорость сбора</b><strong id="mSpeed">24–32 кг/ч</strong></div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl">
+      <label>Система выращивания <span id="sysLabel">Открытый грунт</span></label>
+      <input type="range" id="sysSlider" min="0" max="2" step="1" value="0">
+    </div>
+    <div class="ctrl">
+      <label>Тест погоды: ливень и град <span id="weatherLabel">Выкл</span></label>
+      <input type="range" id="weatherSlider" min="0" max="1" step="1" value="0">
+    </div>
   </div>
 </div>
-<!-- КОНЕЦ ЧАСТИ 1 -->
+
 <script>
-  var slider = document.getElementById('fruitSlider');
+  var cards = document.querySelectorAll('.scheme-card');
+  var sysSlider = document.getElementById('sysSlider');
+  var weatherSlider = document.getElementById('weatherSlider');
+  var sysLabel = document.getElementById('sysLabel');
+  var weatherLabel = document.getElementById('weatherLabel');
+  var mCapex = document.getElementById('mCapex');
+  var mYield = document.getElementById('mYield');
+  var mSpeed = document.getElementById('mSpeed');
 
-  function drawLeaf(x, y) {
-    return '<g transform="translate(' + x + ',' + y + ')">' +
-      '<path d="M 0 28 Q 0 14, 0 4" stroke="#15803D" stroke-width="2.5" fill="none"/>' +
-      // Левый листочек
-      '<path d="M -2 8 C -14 2, -26 6, -24 16 C -22 24, -10 22, -2 12 Z" fill="#22C55E" stroke="#15803D" stroke-width="1"/>' +
-      '<path d="M -3 10 L -19 14" stroke="#86EFAC" stroke-width="0.9" fill="none"/>' +
-      // Правый листочек
-      '<path d="M 2 8 C 14 2, 26 6, 24 16 C 22 24, 10 22, 2 12 Z" fill="#22C55E" stroke="#15803D" stroke-width="1"/>' +
-      '<path d="M 3 10 L 19 14" stroke="#86EFAC" stroke-width="0.9" fill="none"/>' +
-      // Центральный верхний листочек
-      '<path d="M 0 6 C -11 -4, -10 -18, 0 -20 C 10 -18, 11 -4, 0 6 Z" fill="#16A34A" stroke="#14532D" stroke-width="1"/>' +
-      '<path d="M 0 4 L 0 -15" stroke="#86EFAC" stroke-width="1" fill="none"/>' +
-      '</g>';
+  var data = [
+    { name: 'Открытый грунт', capex: '18,0–28,0 млн ₽/га', yield: '40–55 т/га', speed: '24–32 кг/ч' },
+    { name: 'Плёночный туннель', capex: '25,0–35,0 млн ₽/га', yield: '45–60 т/га', speed: '30–40 кг/ч' },
+    { name: 'Блочный на столах', capex: '35,0–50,0 млн ₽/га', yield: '>55 т/га', speed: 'в 4 раза быстрее' }
+  ];
+
+  function update() {
+    var idx = parseInt(sysSlider.value, 10);
+    var d = data[idx];
+    cards.forEach(function(c, i) {
+      c.classList.toggle('active', i === idx);
+    });
+    sysLabel.innerText = d.name;
+    mCapex.innerText = d.capex;
+    mYield.innerText = d.yield;
+    mSpeed.innerText = d.speed;
+    weatherLabel.innerText = weatherSlider.value == '1' ? 'Вкл' : 'Выкл';
   }
 
-  function drawBerry(x, y, scale, state) {
-    var bodyFill = state === 'ok' ? '#EF4444' : (state === 'warn' ? '#F97316' : '#B91C1C');
-    var strokeCol = state === 'ok' ? '#991B1B' : (state === 'warn' ? '#9A3412' : '#7F1D1D');
-    // При сильном перегрузе ягода становится деформированной (асимметричной)
-    var shape = state === 'bad'
-      ? 'M -9 -6 C -12 2, -6 13, -1 14 C 3 14, 11 9, 8 -5 C 5 -9, -5 -9, -9 -6 Z'
-      : 'M -9 -6 C -11 2, -5 14, 0 15 C 5 14, 11 2, 9 -6 C 5 -9, -5 -9, -9 -6 Z';
-
-    return '<g transform="translate(' + x + ',' + y + ') scale(' + scale + ')">' +
-      '<path d="M 0 -8 L 0 -16" stroke="#15803D" stroke-width="1.8" fill="none"/>' +
-      '<path d="' + shape + '" fill="' + bodyFill + '" stroke="' + strokeCol + '" stroke-width="1"/>' +
-      // Чашелистик
-      '<path d="M -7 -7 L -2 -4 L 0 -9 L 2 -4 L 7 -7 L 3 -10 L -3 -10 Z" fill="#16A34A"/>' +
-      // Семечки
-      '<circle cx="-4" cy="-1" r="0.8" fill="#FEF08A"/><circle cx="0" cy="0" r="0.8" fill="#FEF08A"/><circle cx="4" cy="-1" r="0.8" fill="#FEF08A"/>' +
-      '<circle cx="-3" cy="5" r="0.8" fill="#FEF08A"/><circle cx="3" cy="5" r="0.8" fill="#FEF08A"/><circle cx="0" cy="10" r="0.8" fill="#FEF08A"/>' +
-      '</g>';
-  }
-
-  function updateHademar() {
-    var f = parseInt(slider.value, 10);
-    document.getElementById('fruitCount').textContent = f + (f === 4 ? ' плода' : ' плодов');
-    var ratio = (f / 5).toFixed(1).replace('.', ',');
-
-    var badge = document.getElementById('topBadge');
-    var banner = document.getElementById('statusBanner');
-    var state = 'ok';
-
-    if (f <= 10) {
-      state = 'ok';
-      badge.className = 'badge';
-      badge.textContent = 'Баланс 1 : ' + ratio + ' (Оптимум)';
-      banner.className = 'status-banner';
-      banner.textContent = '✅ Идеальный баланс фотосинтеза: ассимилятов хватает для налива крупной ровной ягоды и закладки сильных цветочных почек на 3-ю волну.';
-    } else if (f <= 14) {
-      state = 'warn';
-      badge.className = 'badge warn';
-      badge.textContent = 'Баланс 1 : ' + ratio + ' (Перегруз)';
-      banner.className = 'status-banner warn';
-      banner.textContent = '⚠️ Дефицит листового аппарата: не удаляйте зелёные листья (удаляют только пожелтевшие) и нормируйте часть цветоносов!';
-    } else {
-      state = 'bad';
-      badge.className = 'badge bad';
-      badge.textContent = 'Баланс 1 : ' + ratio + ' (Критично!)';
-      banner.className = 'status-banner bad';
-      banner.textContent = '🚨 Критический перегруз: дефицит нетто-фотосинтеза приводит к мелкой деформированной ягоде и массовому браку в 3-й волне!';
-    }
-
-    var svg = '<text x="14" y="36" fill="#15803D" font-size="12.5" font-weight="700">Листья (5 шт.):</text>';
-    for (var i = 0; i < 5; i++) {
-      svg += drawLeaf(165 + i * 120, 32);
-    }
-
-    svg += '<line x1="14" y1="74" x2="746" y2="74" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>';
-    svg += '<text x="14" y="118" fill="#B91C1C" font-size="12.5" font-weight="700">Плоды (' + f + ' шт.):</text>';
-
-    var scale = f <= 10 ? 1.05 : (f <= 14 ? 0.88 : 0.74);
-    var startX = 148;
-    var availW = 585;
-    var step = f > 1 ? Math.min(34, availW / (f - 1)) : 0;
-
-    for (var k = 0; k < f; k++) {
-      var bx = startX + k * step;
-      var by = 114 + (k % 2 === 0 ? -3 : 4);
-      svg += drawBerry(bx, by, scale, state);
-    }
-
-    document.getElementById('plantSvg').innerHTML = svg;
-  }
-
-  slider.addEventListener('input', updateHademar);
-  updateHademar();
+  sysSlider.addEventListener('input', update);
+  weatherSlider.addEventListener('input', update);
+  cards.forEach(function(c) {
+    c.addEventListener('click', function() {
+      sysSlider.value = c.getAttribute('data-system');
+      update();
+    });
+  });
+  update();
 </script>
 </body>
 </html>
-<!-- КОНЕЦ ЧАСТИ 2 -->
